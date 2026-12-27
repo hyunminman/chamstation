@@ -210,3 +210,88 @@ bdi{white-space:nowrap}
 .baseline div+div{border-top:1px solid #b6d1c6;padding-top:5px;margin-top:5px;color:#00553a;font-weight:bold}
 .baseline b{font-size:20px}
 .baseline small{display:block;margin-top:6px}
+#rules{display:flex;gap:3px;border-radius:11px;background:#e7eee8;padding:3px;margin-top:12px}
+#rules button{background:transparent;flex:1;font-weight:700;font-size:14px;min-height:41px;padding:5px 1px;letter-spacing:-.06em;border-radius:9px;border:0}
+#rules button[aria-pressed=true]{background:#0a3836;color:#ecffbe}
+#choice{font-size:14px;line-height:1.5;margin:10px 1px 0;color:#2a554b}
+#choice strong,#choice b{color:#006246}
+#proof{min-width:0;padding:26px 4px 8px}
+#proof h2{font-size:clamp(21px,5.9vw,28px);line-height:1.45;letter-spacing:-.06em}
+#proof h2 mark{font-size:1.25em;font-variant-numeric:tabular-nums}
+#proof p{margin:8px 0}
+#proof>button{width:100%;font-size:16px;margin-top:10px}
+#proof details,#research{margin-top:9px;padding:4px 0}
+#proof details button{padding:0;min-height:36px;border:0;background:none;font-weight:bold}
+#proof details summary{font-size:14px}
+.case{margin:17px 0 14px;background:#0b3936;color:#fff;padding:16px;border-radius:16px}
+.case small{color:#cbe0d8;display:block;margin-top:7px}
+.cells,.carLabels{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;text-align:center;font:bold 13px/1.9 Arial}
+.cells{margin-top:12px;grid-auto-flow:column;grid-template-rows:repeat(4,1fr)}
+.cells span{border-radius:4px}
+.carLabels{font-size:11px;color:#d2ece4;margin-top:3px;border-bottom:1px solid #4a716b}
+.cells .selected{outline:2px solid #fff;outline-offset:1px}
+.cells .none{color:#a2c0bd;background:#214b49}
+.cells .some{color:#042e25;background:#65d9ae}
+.cells .all{color:#133938;background:#deff68}
+.branch{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--edge);padding:9px 0;font-size:15px}
+.branch em{font-size:14px;margin-left:auto;color:#006143;font-weight:bold;font-style:normal}
+.branch.cut em{color:#ad3912}
+#proof>small{display:block;margin-top:9px}
+#timer{padding:15px;background:#0c3835;color:white;border-radius:15px;margin-bottom:12px}
+#timer small,#timer span,#timer b{display:block;color:#fff}
+#timer b{color:var(--lime);font:700 32px/1.4 system-ui;font-variant-numeric:tabular-nums}
+#timer button{margin:9px 6px 0 0;padding:10px;background:var(--lime);font-size:14px}
+#timer #cancelWalk{background:transparent;border-color:#8eaaa1;color:#fff}
+#live #walkExit{font-size:15px;background:#edf6d8}
+#timer{max-width:680px;margin-inline:auto}
+@media(max-width:365px){#rules button{font-size:12px}#choice{font-size:13px}.case{padding:12px}.cells{font-size:12px}.branch{font-size:14px;gap:6px}.actions button{padding-inline:5px}}
+@media(min-width:920px){
+ #proof{grid-row:1;grid-column:2;padding:5px 0}
+ #research{grid-row:3;grid-column:1/-1;width:min(100%,680px);margin-inline:auto}
+ #pre .fine{grid-column:1/-1;grid-row:2;text-align:center}
+ #pre #compare{grid-row:4;grid-column:1/-1}
+ #research #twist{margin:0}
+}
+#instant{max-width:680px;margin:0 auto 17px}
+#instant h1{font-size:clamp(18px,5.3vw,23px);text-align:left;margin:4px 0 12px}
+#stops{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+#stops button{grid-column:span 3;min-height:45px;font-size:16px;font-weight:760;color:var(--ink);padding:6px 0}
+#stops button:nth-child(n+5){grid-column:span 4}
+#stops button[aria-pressed=true]{background:#00684b;color:white;border-color:#00684b}
+#quickPin button,#returnPlan{display:block;width:min(100%,680px);margin:0 auto 12px;background:none;color:#006646;font-size:15px}
+#quickPin button{background:#dff1d9}
+#arrival .stopTitle{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#arrival .stopTitle h2{font-size:clamp(22px,5.8vw,28px)}
+#arrival #star{width:auto;padding:5px 8px;min-height:36px;font-size:13px;margin:0}
+#star[aria-pressed=true]{background:#fff1a7}
+.where{display:flex;align-items:flex-start;gap:3px;flex-direction:column;padding:12px 15px;border-radius:12px;color:white;background:#0b3936;margin:8px 0}
+.where strong{color:var(--lime);font-size:clamp(25px,6vw,32px);font-weight:850}
+.where b{font-size:18px}
+#doorPanel,#fitFold{padding:5px 0;margin:12px 0}
+#confirmDoor{width:100%;margin:5px 0 8px;background:#00694a;color:white}
+#live #decision{margin:15px 0 0}
+#arrival .paper{padding-top:13px}
+#returnPlan{margin-top:2px}
+#compareFold{grid-column:1/-1;grid-row:4;width:min(100%,680px);margin:0 auto;padding:6px 0}
+#research,#sources,main>details{margin:0 auto;padding:6px 0;width:min(100%,680px)}
+@media(max-width:365px){#stops button{font-size:15px}#arrival .stopTitle h2{font-size:20px}#arrival #star{font-size:12px}}
+@media(min-width:920px){#instant{max-width:none;display:flex;align-items:center;gap:18px}#instant h1{font-size:19px;margin:0}#stops{display:flex;flex:1}#stops button{flex:1;font-size:15px}#stops button:nth-child(5),#stops button:nth-child(6){flex:1.7}#pre .fine{margin-bottom:12px}}
+#rescue{padding-top:12px}
+#rescue div{font-size:14px;margin:5px 0;padding:7px;border-bottom:1px solid var(--edge)}
+#returnPlan{margin:18px auto 14px}
+#custom{padding:0;border:0;margin-top:4px}
+#custom summary{font-size:14px;min-height:35px;color:#43635b;font-weight:600;padding:8px 0 3px}
+#choice{margin-top:4px}
+#choice .flip{width:100%;padding:6px;background:#edf6dc;border-color:#dcebc0;font-size:14px;min-height:40px}
+#actNow{margin-top:12px;width:100%;background:#086c4c;color:white}
+#clock:not([open]){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:none;margin:0}
+#clock:not([open]):focus-within{position:static;clip-path:none;width:auto;height:auto}
+#arrival #walkExit{border:0;color:#075d4a}
+#proof h2 mark{font-size:1.08em}
+.gateNote{font-size:14px;font-weight:520;color:#3b5c54;margin-top:9px;text-align:center}
+.gateNote b{color:#005b3d}
+@media(min-width:920px){#instant{flex-wrap:wrap;row-gap:3px}.gateNote{flex-basis:100%;text-align:right;margin-bottom:6px}}
+#choice{margin-top:8px}
+#custom{margin-top:10px}
+#proof h2 mark{font-size:1.02em}
+#arrival .where+small{display:block;line-height:1.5}

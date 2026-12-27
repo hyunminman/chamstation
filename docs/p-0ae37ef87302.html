@@ -218,13 +218,98 @@ bdi{white-space:nowrap}
 .baseline div+div{border-top:1px solid #b6d1c6;padding-top:5px;margin-top:5px;color:#00553a;font-weight:bold}
 .baseline b{font-size:20px}
 .baseline small{display:block;margin-top:6px}
-</style><script defer src="routes.js?v=8c02a1781a"></script><script defer src="app.js?v=c5b2c4ba81"></script></head>
+#rules{display:flex;gap:3px;border-radius:11px;background:#e7eee8;padding:3px;margin-top:12px}
+#rules button{background:transparent;flex:1;font-weight:700;font-size:14px;min-height:41px;padding:5px 1px;letter-spacing:-.06em;border-radius:9px;border:0}
+#rules button[aria-pressed=true]{background:#0a3836;color:#ecffbe}
+#choice{font-size:14px;line-height:1.5;margin:10px 1px 0;color:#2a554b}
+#choice strong,#choice b{color:#006246}
+#proof{min-width:0;padding:26px 4px 8px}
+#proof h2{font-size:clamp(21px,5.9vw,28px);line-height:1.45;letter-spacing:-.06em}
+#proof h2 mark{font-size:1.25em;font-variant-numeric:tabular-nums}
+#proof p{margin:8px 0}
+#proof>button{width:100%;font-size:16px;margin-top:10px}
+#proof details,#research{margin-top:9px;padding:4px 0}
+#proof details button{padding:0;min-height:36px;border:0;background:none;font-weight:bold}
+#proof details summary{font-size:14px}
+.case{margin:17px 0 14px;background:#0b3936;color:#fff;padding:16px;border-radius:16px}
+.case small{color:#cbe0d8;display:block;margin-top:7px}
+.cells,.carLabels{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;text-align:center;font:bold 13px/1.9 Arial}
+.cells{margin-top:12px;grid-auto-flow:column;grid-template-rows:repeat(4,1fr)}
+.cells span{border-radius:4px}
+.carLabels{font-size:11px;color:#d2ece4;margin-top:3px;border-bottom:1px solid #4a716b}
+.cells .selected{outline:2px solid #fff;outline-offset:1px}
+.cells .none{color:#a2c0bd;background:#214b49}
+.cells .some{color:#042e25;background:#65d9ae}
+.cells .all{color:#133938;background:#deff68}
+.branch{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--edge);padding:9px 0;font-size:15px}
+.branch em{font-size:14px;margin-left:auto;color:#006143;font-weight:bold;font-style:normal}
+.branch.cut em{color:#ad3912}
+#proof>small{display:block;margin-top:9px}
+#timer{padding:15px;background:#0c3835;color:white;border-radius:15px;margin-bottom:12px}
+#timer small,#timer span,#timer b{display:block;color:#fff}
+#timer b{color:var(--lime);font:700 32px/1.4 system-ui;font-variant-numeric:tabular-nums}
+#timer button{margin:9px 6px 0 0;padding:10px;background:var(--lime);font-size:14px}
+#timer #cancelWalk{background:transparent;border-color:#8eaaa1;color:#fff}
+#live #walkExit{font-size:15px;background:#edf6d8}
+#timer{max-width:680px;margin-inline:auto}
+@media(max-width:365px){#rules button{font-size:12px}#choice{font-size:13px}.case{padding:12px}.cells{font-size:12px}.branch{font-size:14px;gap:6px}.actions button{padding-inline:5px}}
+@media(min-width:920px){
+ #proof{grid-row:1;grid-column:2;padding:5px 0}
+ #research{grid-row:3;grid-column:1/-1;width:min(100%,680px);margin-inline:auto}
+ #pre .fine{grid-column:1/-1;grid-row:2;text-align:center}
+ #pre #compare{grid-row:4;grid-column:1/-1}
+ #research #twist{margin:0}
+}
+#instant{max-width:680px;margin:0 auto 17px}
+#instant h1{font-size:clamp(18px,5.3vw,23px);text-align:left;margin:4px 0 12px}
+#stops{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+#stops button{grid-column:span 3;min-height:45px;font-size:16px;font-weight:760;color:var(--ink);padding:6px 0}
+#stops button:nth-child(n+5){grid-column:span 4}
+#stops button[aria-pressed=true]{background:#00684b;color:white;border-color:#00684b}
+#quickPin button,#returnPlan{display:block;width:min(100%,680px);margin:0 auto 12px;background:none;color:#006646;font-size:15px}
+#quickPin button{background:#dff1d9}
+#arrival .stopTitle{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#arrival .stopTitle h2{font-size:clamp(22px,5.8vw,28px)}
+#arrival #star{width:auto;padding:5px 8px;min-height:36px;font-size:13px;margin:0}
+#star[aria-pressed=true]{background:#fff1a7}
+.where{display:flex;align-items:flex-start;gap:3px;flex-direction:column;padding:12px 15px;border-radius:12px;color:white;background:#0b3936;margin:8px 0}
+.where strong{color:var(--lime);font-size:clamp(25px,6vw,32px);font-weight:850}
+.where b{font-size:18px}
+#doorPanel,#fitFold{padding:5px 0;margin:12px 0}
+#confirmDoor{width:100%;margin:5px 0 8px;background:#00694a;color:white}
+#live #decision{margin:15px 0 0}
+#arrival .paper{padding-top:13px}
+#returnPlan{margin-top:2px}
+#compareFold{grid-column:1/-1;grid-row:4;width:min(100%,680px);margin:0 auto;padding:6px 0}
+#research,#sources,main>details{margin:0 auto;padding:6px 0;width:min(100%,680px)}
+@media(max-width:365px){#stops button{font-size:15px}#arrival .stopTitle h2{font-size:20px}#arrival #star{font-size:12px}}
+@media(min-width:920px){#instant{max-width:none;display:flex;align-items:center;gap:18px}#instant h1{font-size:19px;margin:0}#stops{display:flex;flex:1}#stops button{flex:1;font-size:15px}#stops button:nth-child(5),#stops button:nth-child(6){flex:1.7}#pre .fine{margin-bottom:12px}}
+#rescue{padding-top:12px}
+#rescue div{font-size:14px;margin:5px 0;padding:7px;border-bottom:1px solid var(--edge)}
+#returnPlan{margin:18px auto 14px}
+#custom{padding:0;border:0;margin-top:4px}
+#custom summary{font-size:14px;min-height:35px;color:#43635b;font-weight:600;padding:8px 0 3px}
+#choice{margin-top:4px}
+#choice .flip{width:100%;padding:6px;background:#edf6dc;border-color:#dcebc0;font-size:14px;min-height:40px}
+#actNow{margin-top:12px;width:100%;background:#086c4c;color:white}
+#clock:not([open]){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:none;margin:0}
+#clock:not([open]):focus-within{position:static;clip-path:none;width:auto;height:auto}
+#arrival #walkExit{border:0;color:#075d4a}
+#proof h2 mark{font-size:1.08em}
+.gateNote{font-size:14px;font-weight:520;color:#3b5c54;margin-top:9px;text-align:center}
+.gateNote b{color:#005b3d}
+@media(min-width:920px){#instant{flex-wrap:wrap;row-gap:3px}.gateNote{flex-basis:100%;text-align:right;margin-bottom:6px}}
+#choice{margin-top:8px}
+#custom{margin-top:10px}
+#proof h2 mark{font-size:1.02em}
+#arrival .where+small{display:block;line-height:1.5}
+</style><script defer src="routes.js?v=8c02a1781a"></script><script defer src="app.js?v=8d0f99e4e3"></script></head>
 <body data-key="p-0ae37ef87302"><main>
 <header><a href="index.html" class="word"><i>2</i>참을역</a><span>강남 <b>→</b> 잠실 방면</span><button id="saved">내 기록</button></header>
 <aside id="my" hidden></aside>
-<h1 class="promise">화장실이 급할 때, 어느 역에서 내릴까?</h1>
-<nav><button id="plan" aria-pressed="true">타기 전에</button><button id="rush" aria-pressed="false">지금 급해요 →</button></nav>
-<div id="again" hidden></div><div id="notice" role="status"></div>
+<div id="quickPin"></div><section id="instant"><h1 class="promise">화장실이 급해요. 곧 내릴 역은?</h1><div id="stops"><button data-quick="0" aria-pressed="false">강남</button><button data-quick="1" aria-pressed="false">역삼</button><button data-quick="2" aria-pressed="false">선릉</button><button data-quick="3" aria-pressed="false">삼성</button><button data-quick="4" aria-pressed="false">종합운동장</button><button data-quick="5" aria-pressed="false">잠실새내</button><button data-quick="6" aria-pressed="false">잠실</button></div><div class="gateNote">강남은 <b>개찰구 안</b> · 역삼부터 잠실까지는 <b>밖</b></div><div id="rescue"><small>화장실 위치 · 2호선 기준</small><div><b>강남 · 개찰구 안</b><br>지하 1층 · 1, 12번 출구 방향 역무실 쪽</div><div><b>역삼 · 개찰구 밖</b><br>지하 2층 · 3번 출구 쪽 대합실 통로 중앙</div><div><b>선릉 · 개찰구 밖</b><br>지하 1층 · 1번 출구 앞</div><div><b>삼성 · 개찰구 밖</b><br>지하 1층 · 3번 출구 쪽 대합실 통로 중앙</div><div><b>종합운동장 · 개찰구 밖</b><br>지하 1층 · 잠실새내 쪽 1, 2번 출구 앞 또는 삼성 쪽 5번 출구 앞</div><div><b>잠실새내 · 개찰구 밖</b><br>지하 1층 · 2번 출구 앞</div><div><b>잠실 · 개찰구 밖</b><br>지하 1층 · 1, 2번 출구 앞</div></div></section>
+<nav hidden><button id="plan" aria-pressed="true">타기 전에</button><button id="rush" aria-pressed="false">지금 급해요 →</button></nav>
+<div id="timer" hidden></div><div id="again" hidden></div><div id="notice" role="status"></div>
 <script>
 const initialNotice=document.getElementById('notice').textContent;
 window.waiting=setTimeout(function(){
@@ -233,38 +318,42 @@ window.waiting=setTimeout(function(){
 </script>
 <section id="pre">
 <div class="paper">
-<label for="dest">강남에서 어디까지 가세요?</label>
+<label for="dest">강남에서 탈 땐 어느 문에 설까요?</label>
 <select id="dest"><option>롯데월드 아쿠아리움 · 잠실역</option></select>
 <div id="pickers" role="group" aria-label="목적지 역을 바꿔 추천 비교하기"></div><div id="ticket" aria-live="polite"><small>추천 탑승 문</small><strong>7-4</strong><p>잠실역 2건</p><p>잠실역까지 계단 쪽 문과 최대 2문 간격</p><small>출처: <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">GenRank.com · 2026-12-27 주</a></small></div>
 <div class="tear"></div>
 <div class="actions"><button class="primary" id="ride">이 문에서 탔어요 →</button><button id="save">표 저장</button><button id="share">공유</button></div>
+<details id="custom"><summary id="adjust">문 간격 기준 바꾸기</summary><div id="rules" role="group" aria-label="계단 쪽 문과의 간격 기준"></div></details><div id="choice" aria-live="polite"></div>
 </div>
-<section id="twist"></section><p class="fine">강남역 화장실은 개찰구 안, 지하 1층 역무실 쪽이에요. 이후 잠실까지 이 구간의 2호선 등록 화장실은 모두 개찰구 밖이에요.</p>
-<section id="compare"></section>
+<section id="proof"><h2>모든 경유역에서 계단 쪽 문과 2문 이내라면?</h2><p>평균 우선 7-4에서는 AI 언급 2건 중 2건의 경로가 조건을 충족해요. 전체 2건의 경로가 조건에 맞는 문은 40개 중 1개예요. 7-4</p><small>출처: <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">GenRank.com · 2026-12-27 주</a> · 강남 출발, 목적지 역 포함</small></section><details id="research"><summary>평균 우선 계산식과 목적지 비중 바꾸기</summary><section id="twist"></section></details><p class="fine">계단 쪽 문과의 간격은 문 번호 순서로 세며, 화장실까지의 거리와는 달라요.</p>
+<details id="compareFold"><summary>내가 서 있는 문과 추천 문 비교</summary><section id="compare"></section></details>
 </section>
 <section id="live" hidden>
-<div id="stationLine" aria-label="현재 역 바로 선택"></div><label for="stop">현재 역 또는 곧 도착할 역</label><select id="stop"></select>
+<div id="stationLine" hidden></div><select id="stop" aria-label="현재 역" hidden></select>
+<div id="arrival" aria-live="polite"></div>
+<button id="decision" hidden></button>
+<details id="doorPanel"><summary id="doorSummary">칸과 문을 알면 가까운 계단 찾기</summary>
 <div class="row"><label>내가 탄 칸<select id="car"></select></label><label>문 번호<select id="door"></select></label></div>
-<button id="decision" hidden></button><button id="pin">이 역과 문을 내 출근길로 저장</button><div id="arrival" aria-live="polite"></div>
-<details id="clock"><summary id="when">지금 내릴까, 한 정거장 더 갈까?</summary>
-<p id="clockHint"></p><p>평일 2147번 열차의 두 구간만 비교해요. 각 역에서 화장실까지 예상하는 도보 시간을 넣어보세요.</p>
-<select aria-label="비교 구간" id="pair"><option value="1">역삼 → 선릉</option><option value="2">선릉 → 삼성</option></select>
+<button id="confirmDoor">이 문으로 계단 확인</button><button id="pin">이 역과 문을 내 출근길로 저장</button></details>
+<details id="clock"><summary id="when">걸리는 시간 비교</summary>
+<p id="clockHint"></p><p>화장실까지 걸리는 시간을 바꿔 보세요. 처음에는 예시가 들어 있어요.</p>
+<select aria-label="비교 구간" id="pair" hidden><option value="1">역삼 → 선릉</option><option value="2">선릉 → 삼성</option></select>
 <div class="row"><label><span id="firstWalk">앞 역 도보 (초)</span><input id="walk1" type="number" min="0" max="1800" value="90"></label><label><span id="lastWalk">뒤 역 도보 (초)</span><input id="walk2" type="number" min="0" max="1800" value="60"></label></div>
 <div id="personal"></div><p id="trial" aria-live="polite"></p>
-<small>도보 가정에 따른 모의 계산이에요. 대기와 지연은 제외해요. <a href="https://meis.kr/m/mTimetable.jsp?AFC=211&amp;Sel=0&amp;Tno=2147&amp;Week=0&amp;line=102">시각표 예시 ↗</a></small></details>
-<div id="fit"></div></section>
+<small>평일 2147번 열차 기준 모의 계산이에요. 대기와 지연은 제외해요. <a href="https://meis.kr/m/mTimetable.jsp?AFC=211&amp;Sel=0&amp;Tno=2147&amp;Week=0&amp;line=102">시각표 예시 ↗</a></small></details>
+<details id="fitFold"><summary>이 문에서 갈 만한 약속 장소</summary><div id="fit"></div></details></section>
 <p id="toast" role="status"></p>
-<section id="sources"><h2>추천 장소와 출처</h2>
+<button id="returnPlan" hidden>← 타기 전 추천 문 보기</button><details id="sources"><summary>추천 장소와 데이터 출처</summary>
 <div id="questions"><a href="travel-attractions-best-general-2.html">비 오는 날 실내 명소</a><a href="places-cafes--seoul-gangnam.html">강남 카페</a></div>
-<div id="raw"><p>비 오는 날 실내 명소 · 출처: <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">GenRank.com</a> · 2026-12-27 주</p><ul><li><a href="p-7274bf2f8f96.html">별마당 도서관 (Starfield Library) · 삼성역</a> <small>4개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-878f815938e6.html">코엑스 아쿠아리움 · 삼성역</a> <small>4개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-bcd3a2e019a4.html">스타필드 코엑스몰 · 삼성역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-0ae37ef87302.html">롯데월드 아쿠아리움 · 잠실역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-1043d7c17bfe.html">롯데월드 어드벤처 · 잠실역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-9e5146e416df.html">코엑스 (쇼핑몰) · 삼성역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-2af2b8d6f6e7.html">코엑스몰 · 삼성역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-28f81b96a031.html">롯데월드몰 · 잠실역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li></ul></div></section>
+<div id="raw"><p>비 오는 날 실내 명소 · 출처: <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">GenRank.com</a> · 2026-12-27 주</p><ul><li><a href="p-7274bf2f8f96.html">별마당 도서관 (Starfield Library) · 삼성역</a> <small>4개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-878f815938e6.html">코엑스 아쿠아리움 · 삼성역</a> <small>4개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-bcd3a2e019a4.html">스타필드 코엑스몰 · 삼성역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-0ae37ef87302.html">롯데월드 아쿠아리움 · 잠실역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-1043d7c17bfe.html">롯데월드 어드벤처 · 잠실역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-9e5146e416df.html">코엑스 (쇼핑몰) · 삼성역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-2af2b8d6f6e7.html">코엑스몰 · 삼성역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-28f81b96a031.html">롯데월드몰 · 잠실역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li></ul></div></details>
 <details><summary>계산 방법과 자료의 한계</summary>
 <p>강남에서 출발해 목적지역까지 각 역에서 가장 가까운 계단 쪽 문을 찾습니다. 한 여정에서 가장 멀어지는 간격을 그 여정의 점수로 둡니다. 1-4와 2-1도 한 간격이에요.</p>
 <p>목적지 미정일 때는 경로별 점수에 해당 장소를 언급한 AI 수를 곱해 더하고 총 언급 건수로 나눕니다. 40개 문 중 이 값이 가장 작은 문을 고릅니다. 동점이면 같은 방식의 전체 간격 합계, 문 번호 순이에요. 목적지를 정하면 해당 경로만 고려해요.</p>
-<p>같은 질문에서 같은 이름을 언급한 모델은 한 번만 세요. 같은 시설이 다른 이름으로 나타날 수 있고 모델 하나가 여러 장소를 언급할 수 있어요. 이용 역을 연결한 이름만 포함해요. 언급 비중은 방문 확률이나 품질 순위를 뜻하지 않아요.</p>
+<p>1~3문을 고르면 모든 경유역에서 그 간격 이내로 내릴 수 있는 목적지의 AI 언급을 합산합니다. 합이 가장 큰 문을 골라요. 동점은 평균 우선 순서를 따릅니다. 모든 역에서 조건을 만족하는 문이 없을 수도 있습니다.</p><p>같은 질문에서 같은 이름을 언급한 모델은 한 번만 세요. 같은 시설이 다른 이름으로 나타날 수 있고 모델 하나가 여러 장소를 언급할 수 있어요. 이용 역을 연결한 이름만 포함해요. 언급 비중은 방문 확률이나 품질 순위를 뜻하지 않아요.</p>
 <p>문 번호 차이는 거리나 소요 시간이 아니에요. 계단과 화장실 사이의 실제 경로, 다른 노선, 실시간 운영 상황은 반영하지 않아요. 현장 안내를 우선하세요.</p>
 <p><a href="https://www.data.go.kr/data/15044453/fileData.do">서울교통공사 역사공중화장실정보</a> 2026.02.12 기준 · <a href="https://www.data.go.kr/data/15041255/fileData.do">2호선 자료</a></p>
 <p>계단 근처 문 참고 · K지하철</p><div id="refs"></div>
 </details>
-<footer>참을역 &nbsp; / &nbsp; 02 &nbsp; 강남 → 잠실 · 7개 역 시범 운영<br>출처: <a href="https://www.genrank.com">GenRank.com</a> · <a href="https://github.com/hyunminman/chamstation">코드와 제작 과정 ↗</a></footer>
-<noscript>탑승 문을 변경하거나 화장실을 찾으려면 자바스크립트를 켜세요.</noscript>
+<footer>참을역 &nbsp; / &nbsp; 02 &nbsp; 강남 → 잠실 · 7개 역 시범 운영<br>출처: <a id="footSource" href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">GenRank.com</a> · <a href="https://github.com/hyunminman/chamstation">코드와 제작 과정 ↗</a></footer>
+<noscript>탑승 문을 변경하려면 자바스크립트를 켜세요.</noscript>
 </main></body></html>

@@ -83,3 +83,30 @@ class TestPages(unittest.TestCase):
         self.assertEqual(cost(74,1,1),(4,8))
         self.assertEqual(min(doors,key=lambda d:cost(d,1,1)),74)
         self.assertEqual(min(doors,key=lambda d:cost(d,12,5)),73)
+
+    def test_full_route_at_two_doors(self):
+        from collections import Counter
+        for k,distribution in [(1,{0:38,12:2}),(2,{0:32,12:7,17:1}),(3,{0:23,12:10,17:7})]:
+            doors=[10*i+d for i in range(1,11) for d in range(1,5)]
+            scores={}
+            for i,d in enumerate(doors):
+                gaps=[min(abs(i-doors.index(v)) for v in s) for s in build.line['stairs'][1:]]
+                scores[d]=12*(max(gaps[:3])<=k)+5*(max(gaps)<=k)
+            self.assertEqual(Counter(scores.values()),distribution)
+            if k==2:
+                self.assertEqual([d for d,m in scores.items() if m==17],[74])
+                self.assertEqual(scores[73],12)
+
+    def test_api_counts_change_coverage_and_static_fallback(self):
+        for a,b in [(12,5),(6,2),(8,3)]:
+            fixture={build.SLUGS[1]:dict(week='2026-12-27',question='실내 명소',
+                                        counts={'코엑스':a,'롯데월드':b})}
+            with tempfile.TemporaryDirectory() as tmp,patch.object(build,'OUT',Path(tmp)):
+                build.build(fixture,[])
+                doc=(Path(tmp)/'index.html').read_text(encoding='utf8')
+                self.assertIn(f'AI 언급 {a+b}건 중 {a}건',doc)
+                self.assertIn('40개 중 1개예요. 7-4',doc)
+                self.assertEqual(doc.count('data-quick="'),7)
+                for i,s in enumerate(build.line['signs']):
+                    self.assertIn(s,doc)
+                    self.assertIn(build.STATIONS[i]+' · 개찰구 '+('밖' if i else '안'),doc)

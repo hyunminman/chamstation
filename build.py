@@ -136,6 +136,21 @@ def explain(weights,group,score,pick):
     return finding,(f'<h2>{finding}</h2><p>40개 문을 비교한 경로별 최대 간격의 가중평균입니다. 작을수록 유리해요.</p>'
                     +detail+f'<small>출처: <a href="{group["src"]}">GenRank.com · {group["week"]} 주</a></small>')
 
+def cap_evidence(g,items,pick,k=2):
+    """JS 없이 첫 HTML에서 읽을 수 있는 검산표. 언급 건수의 합과 문 개수는 별개다."""
+    def label(n):return f'{n//4+1}-{n%4+1}'
+    total=sum(p['count'] for p in items)
+    passed=[]
+    for n in range(40):
+        gaps=[min(abs(n-(v//10*4+v%10-5)) for v in s) for s in line['stairs'][1:]]
+        passed.append(sum(p['count'] for p in items if max(gaps[:p['end']])<=k))
+    wins=[label(i) for i,v in enumerate(passed) if v==total]
+    exact=' · '.join(wins) if len(wins)<=4 else ', '.join(wins[:4])+' 외'
+    return (f'<h2>모든 경유역에서 계단 쪽 문과 {k}문 이내라면?</h2>'
+            f'<p>평균 우선 {label(pick)}에서는 AI 언급 {total}건 중 {passed[pick]}건의 경로가 조건을 충족해요. '
+            f'전체 {total}건의 경로가 조건에 맞는 문은 40개 중 {len(wins)}개예요. {exact}</p>'
+            f'<small>출처: <a href="{g["src"]}">GenRank.com · {g["week"]} 주</a> · 강남 출발, 목적지 역 포함</small>')
+
 def build(cache,msgs):
     OUT.mkdir(exist_ok=True)
     template=(ROOT/'template.html').read_text(encoding='utf8')
@@ -176,7 +191,9 @@ def build(cache,msgs):
         caption=' · '.join(STATIONS[i]+'역 '+str(w)+'건' for i,w in weights.items())
         links=''.join(f'<li><a href="{p["id"]}.html">{escape(p["name"])} · {STATIONS[p["end"]]}역</a> <small>{p["count"]}개 AI 언급 · <a href="{g["src"]}">{g["week"]} 주 원문 ↗</a></small></li>' for p in g['items'])
         finding,proof=explain(weights,g,score,pick)
-        contents=dict(DATAHASH=data_hash,CODEHASH=code_hash,CSS=css,FINDING=finding,PROOF=proof,TITLE=title,DESC=desc,URL=url,IMAGE=SITE+('cafe.png' if g['slug']==SLUGS[0] else 'indoor.png'),
+        rescue=''.join(f'<div><b>{n} · 개찰구 {"밖" if i else "안"}</b><br>{escape(line["signs"][i])}</div>' for i,n in enumerate(STATIONS))
+        buttons=''.join(f'<button data-quick="{i}" aria-pressed="false">{n}</button>' for i,n in enumerate(STATIONS))
+        contents=dict(RESCUE=rescue,STOPS=buttons,LIMITS=cap_evidence(g,items,pick),DATAHASH=data_hash,CODEHASH=code_hash,CSS=css,FINDING=finding,PROOF=proof,TITLE=title,DESC=desc,URL=url,IMAGE=SITE+('cafe.png' if g['slug']==SLUGS[0] else 'indoor.png'),
             KEY=item['id'] if item else g['slug'],TARGET=escape(target),NAME=escape(g['label']),WEEK=g['week'],SOURCE=g['src'],
             LIST=links,DOOR=door,CAPTION=caption,NOTICE=escape(' '.join(msgs)+(' 표시된 측정 주를 확인하세요.' if msgs else '')),
             QUESTIONS=''.join(f'<a href="{q["slug"]}.html">{q["label"]}</a>' for q in groups))
