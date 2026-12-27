@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강남 카페 | 참을역 · 2호선 화장실과 탑승 문</title><meta name="description" content="강남 카페 추천 장소로 가는 길, 중간에 내려도 계단과 가까운 탑승 문을 찾고 개찰구 안팎과 화장실 위치를 확인하세요.">
+<link rel="canonical" href="https://hyunminman.github.io/chamstation/places-cafes--seoul-gangnam.html"><meta property="og:url" content="https://hyunminman.github.io/chamstation/places-cafes--seoul-gangnam.html">
+<meta property="og:title" content="강남 카페 | 참을역 · 2호선 화장실과 탑승 문"><meta property="og:description" content="강남 카페 추천 장소로 가는 길, 중간에 내려도 계단과 가까운 탑승 문을 찾고 개찰구 안팎과 화장실 위치를 확인하세요.">
+<meta property="og:image" content="https://hyunminman.github.io/chamstation/cafe.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f7f6ed">
+<link rel="stylesheet" href="app.css"><script defer src="routes.js"></script><script defer src="app.js"></script></head>
+<body data-key="places-cafes--seoul-gangnam"><main>
+<header><a href="index.html" class="word"><i>2</i>참을역</a><span>강남 <b>→</b> 잠실 방면</span><button id="saved">내 표</button></header>
+<aside id="my" hidden></aside>
+<h1>지하철에서 화장실이 급할 때<br>내릴 역과 계단 가까운 문 찾기</h1>
+<nav><button id="plan" aria-pressed="true">타기 전에</button><button id="rush" aria-pressed="false">지금 급해요 →</button></nav>
+<div id="notice" role="status"></div>
+<script>
+const initialNotice=document.getElementById('notice').textContent;
+window.waiting=setTimeout(function(){
+ if(!window.chamReady)document.getElementById('notice').textContent='저장된 자료를 여는 데 시간이 걸려요. 연결을 확인하거나 새로고침해 주세요.';
+},3000);
+</script>
+<section id="pre">
+<div class="paper">
+<label for="dest">강남에서 어디까지 가세요?</label>
+<select id="dest"><option>강남 카페</option></select>
+<div id="ticket" aria-live="polite"><small>추천 탑승 문</small><strong>3-1</strong>선릉역 1건</div>
+<div class="tear"></div>
+<div class="actions"><button class="primary" id="ride">이 문에서 탔어요 →</button><button id="save">표 저장</button><button id="share">공유</button></div>
+</div>
+<p class="fine">강남역 화장실은 개찰구 안, 지하 1층 역무실 쪽이에요. 이후 잠실까지 이 구간의 2호선 등록 화장실은 모두 개찰구 밖이에요.</p>
+<section id="compare"></section>
+</section>
+<section id="live" hidden>
+<label for="stop">현재 역 또는 곧 도착할 역</label><select id="stop"></select>
+<div class="row"><label>내가 탄 칸<select id="car"></select></label><label>문 번호<select id="door"></select></label></div>
+<div id="arrival" aria-live="polite"></div>
+<details id="clock"><summary id="when">지금 내릴까, 한 정거장 더 갈까?</summary>
+<p id="clockHint"></p><p>평일 2147번 열차의 두 구간만 비교해요. 각 역에서 화장실까지 예상하는 도보 시간을 넣어보세요.</p>
+<select aria-label="비교 구간" id="pair"><option value="1">역삼 → 선릉</option><option value="2">선릉 → 삼성</option></select>
+<div class="row"><label>앞 역 도보 (초)<input id="walk1" type="number" min="0" max="1800" value="90"></label><label>뒤 역 도보 (초)<input id="walk2" type="number" min="0" max="1800" value="60"></label></div>
+<p id="trial" aria-live="polite"></p>
+<small>도보 가정에 따른 모의 계산이에요. 대기와 지연은 제외해요. <a href="https://meis.kr/m/mTimetable.jsp?AFC=211&amp;Sel=0&amp;Tno=2147&amp;Week=0&amp;line=102">시각표 예시 ↗</a></small></details>
+<div id="fit"></div></section>
+<p id="toast" role="status"></p>
+<section id="sources"><h2>어떤 추천을 썼나요?</h2>
+<div id="questions"><a href="travel-attractions-best-general-2.html">비 오는 날 실내 명소</a><a href="places-cafes--seoul-gangnam.html">강남 카페</a></div>
+<div id="raw"><p>강남 카페 · 출처: <a href="https://www.genrank.com/ko-kr/q/places-cafes--seoul-gangnam">GenRank.com</a> · 2026-12-27 주</p><ul><li><a href="p-a8d08ed3c10a.html">노크 커피바 선릉 · 선릉역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/places-cafes--seoul-gangnam">2026-12-27 주 원문 ↗</a></small></li></ul></div></section>
+<details><summary>계산과 자료의 한계</summary>
+<p>강남에서 출발해 목적지역까지 각 역에서 가장 가까운 계단 쪽 문을 찾습니다. 한 여정에서 가장 멀어지는 간격을 그 여정의 점수로 둡니다. 1-4와 2-1도 한 간격이에요.</p>
+<p>목적지 미정일 때는 경로별 점수에 해당 장소를 언급한 AI 수를 곱해 더하고 총 언급 건수로 나눕니다. 40개 문 중 이 값이 가장 작은 문을 고릅니다. 동점이면 같은 방식의 전체 간격 합계, 문 번호 순이에요. 목적지를 정하면 해당 경로만 고려해요.</p>
+<p>같은 질문에서 같은 이름을 언급한 모델은 한 번만 세요. 같은 시설이 다른 이름으로 나타날 수 있고 모델 하나가 여러 장소를 언급할 수 있어요. 이용 역을 연결한 이름만 포함해요. 언급 비중은 방문 확률이나 품질 순위를 뜻하지 않아요.</p>
+<p>문 번호 차이는 거리나 소요 시간이 아니에요. 계단과 화장실 사이의 실제 경로, 다른 노선, 실시간 운영 상황은 반영하지 않아요. 현장 안내를 우선하세요.</p>
+<p><a href="https://www.data.go.kr/data/15044453/fileData.do">서울교통공사 역사공중화장실정보</a> 2026.02.12 기준 · <a href="https://www.data.go.kr/data/15041255/fileData.do">2호선 자료</a></p>
+<p>계단 근처 문 참고 · K지하철</p><div id="refs"></div>
+</details>
+<footer>참을역 &nbsp; / &nbsp; 02 &nbsp; 강남 → 잠실 · 7개 역 시범 운영<br>출처: <a href="https://www.genrank.com">GenRank.com</a> · <a href="https://github.com/hyunminman/chamstation">코드와 제작 과정 ↗</a></footer>
+<noscript>탑승 문을 변경하거나 화장실을 찾으려면 자바스크립트를 켜세요.</noscript>
+</main></body></html>

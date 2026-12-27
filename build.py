@@ -51,77 +51,123 @@ def normalize(s):
 
 DIRECTORY = {normalize(n):i for i, names in LOOKUP.items() for n in names}
 
-def get_rows():
-    files = sorted(ROOT.glob('places_*.json'))
-    if files:
-        print('기존 연결 확인 결과를 사용합니다.', files[-1].name)
-        return json.loads(files[-1].read_text(encoding='utf-8-sig'))
-    warnings.simplefilter('error',getpass.GetPassWarning)
-    key = os.environ.get('GENRANK_API_KEY') or getpass.getpass('GenRank API 키를 붙여넣고 Enter (입력은 보이지 않아요) > ')
-    key = key.strip()
-    if not key or not key.isascii() or not key.isprintable() or ' ' in key:
-        raise SystemExit('키만 붙여넣으세요. Bearer 문구는 제외합니다.')
-    rows = []
-    for slug in SLUGS:
-        print('질문을 불러오는 중 …', slug)
-        req = Request(BASE+'/api/v2/questions/'+slug+'/results?language=ko',
-                      headers={'Authorization':'Bearer '+key,'Accept':'application/json'})
+import sys, hashlib, socket
+from datetime import timezone,timedelta
+from urllib.parse import quote
+from time import monotonic
+
+SITE = 'https://hyunminman.github.io/chamstation/'
+OUT = ROOT/'docs'
+line = json.loads((ROOT/'line.json').read_text(encoding='utf8'))
+LABELS = {SLUGS[1]:'비 오는 날 실내 명소',SLUGS[0]:'강남 카페'}
+def dump(data):
+    return json.dumps(data,ensure_ascii=False,indent=2).replace('<',r'\u003c')
+def write(f,text):
+    tmp=f.with_suffix('.tmp')
+    tmp.write_text(text,encoding='utf8')
+    tmp.replace(f)
+def fetch(slug,key):
+    req=Request(BASE+'/api/v2/questions/'+slug+'/results?language=ko',
+                headers={'Authorization':'Bearer '+key,'Accept':'application/json'})
+    with build_opener(NoRedirect()).open(req,timeout=12) as res:
+        data=extract(json.load(res),slug)
+    week=date.fromisoformat(data['week']).isoformat()
+    hits={}
+    for p in data['places']:
+        n=p['name'].strip()
+        if normalize(n) in DIRECTORY and p['models']:
+            hits.setdefault(n,set()).update(p['models'])
+    return dict(week=week,question=str(data['question']),counts={k:len(v) for k,v in hits.items()})
+
+def refresh(cache,key):
+    # KST 일요일부터 같은 측정 주는 재요청하지 않는다.
+    today=datetime.now(timezone(timedelta(hours=9))).date()
+    target=(today-timedelta(days=(today.weekday()+1)%7)).isoformat()
+    msgs=[]
+    for slug,label in LABELS.items():
+        old=cache.get(slug,{}).get('week','')
+        if old>=target and '--force' not in sys.argv: continue
+        prefix=label+' · '
+        t=monotonic()
         try:
-            with build_opener(NoRedirect()).open(req,timeout=15) as r:
-                rows.append(extract(json.load(r),slug))
-        except HTTPError as err:
-            print('HTTP',err.code,{401:'키 확인',403:'권한 확인',429:'호출 한도 확인'}.get(err.code,'질문 조회 실패'))
-            if err.code in (401,403,429):
-                break
-        except (URLError,OSError,KeyError,ValueError,TypeError,AttributeError):
-            print('연결 지연 또는 응답 오류. 네트워크와 API 문서를 확인하세요.')
-    return rows
+            row=fetch(slug,key)
+            if not row['counts']:
+                msgs.append(prefix+'이번 응답에 구간과 맞는 장소가 없어요.')
+            elif row['week']<old:
+                msgs.append(prefix+'이전 주 응답이 돌아왔어요.')
+            else:
+                cache[slug]=row
+                if row['week']<target: msgs.append(prefix+'새 측정 결과를 기다리고 있어요.')
+                if monotonic()-t>5: msgs.append(prefix+'응답이 늦어졌지만 불러왔어요.')
+        except HTTPError as e:
+            msgs.append(prefix+'API 요청 실패 ('+str(e.code)+').')
+        except (URLError,OSError) as e:
+            slow=isinstance(getattr(e,'reason',e),socket.timeout)
+            msgs.append(prefix+('응답 시간이 초과됐어요.' if slow else 'API 연결에 실패했어요.'))
+        except (KeyError,ValueError,TypeError,AttributeError):
+            msgs.append(prefix+'응답 형식이 바뀌었어요.')
+    return msgs
 
-def build(rows):
-    found, notices = [], []
-    for j,slug in enumerate(SLUGS):
-        url = BASE+'/ko-kr/q/'+slug
-        row = next((x for x in rows if x.get('source') == url),None)
-        label = ['강남 카페','실내 명소'][j]
-        if not row:
-            notices.append(label+' 질문은 결과를 받지 못해 제외했어요.')
-            continue
-        week = date.fromisoformat(row['week']).isoformat()
-        hits = {}
-        for item in row['places']:
-            name = item['name'].strip()
-            n = normalize(name)
-            if n not in DIRECTORY or not item.get('models'):
-                continue
-            hits.setdefault(n, [name, set()])[1].update(item['models'])
-        if not hits:
-            notices.append(label+' 질문에서 시범 구간과 일치하는 장소가 없어요.')
-        for n,(name,models) in hits.items():
-            found.append((name,DIRECTORY[n],url,week,len(models),row['question']))
-    if not found:
-        raise SystemExit('연결된 장소가 없어 새로 만들지 않았습니다. 기존 JSON을 폴더 밖으로 옮긴 후 키로 다시 실행하거나 API 결과를 확인하세요.')
-    found.sort(key=lambda x:(-x[4],x[1],x[0]))
-    template = (ROOT/'template.html').read_text(encoding='utf-8')
-    cards = []
-    for i,(name,s,url,week,count,question) in enumerate(found):
-        cards.append(f'<article><button data-pick="{i}" aria-pressed="false">{escape(name)} <b>{STATIONS[s]}역</b></button>'
-                     f'<small>{count}개 AI 언급 · <a href="{url}" title="{escape(question)}">{week} 주 원문 ↗</a></small></article>')
-    content = {'CARDS':''.join(cards),'NOTICE':' '.join(notices),
-               'ENDS':json.dumps([p[1] for p in found]),'COUNT':str(len(found)),
-               'SOURCE':found[0][2],'WEEK':found[0][3],
-               'FIRST':escape(found[0][0]),'LAST':STATIONS[found[0][1]]}
-    output = re.sub(r'@@([A-Z]+)@@',lambda m:content[m[1]],template)
-    out = ROOT/'docs'
-    out.mkdir(exist_ok=True)
-    tmp = out/'index.tmp'
-    tmp.write_text(output,encoding='utf-8')
-    tmp.replace(out/'index.html')
-    print('완료 | 장소',len(found),'개 | docs/index.html')
+def key_for(slug,n):
+    return 'p-'+hashlib.sha256((slug+n).encode()).hexdigest()[:12]
+def build(cache,msgs):
+    OUT.mkdir(exist_ok=True)
+    template=(ROOT/'template.html').read_text(encoding='utf8')
+    groups=[]
+    for slug,label in LABELS.items():
+        if slug not in cache: continue
+        row=cache[slug]
+        items=[dict(name=n,end=DIRECTORY[normalize(n)],count=c,id=key_for(slug,n))
+               for n,c in row['counts'].items() if normalize(n) in DIRECTORY and type(c)==int and c>0]
+        if items:
+            groups.append(dict(label=label,slug=slug,src=BASE+'/ko-kr/q/'+slug,week=row['week'],
+                               question=row['question'],items=sorted(items,key=lambda x:-x['count'])))
+    if not groups: raise SystemExit('유효한 스냅샷이 없습니다. 기존 배포를 보존합니다.')
+    pages=[]
+    for group in groups:
+        pages.append((group,None,group['slug']+'.html'))
+        pages.extend((group,p,p['id']+'.html') for p in group['items'])
+    pages.insert(0,(groups[0],None,'index.html'))
+    full=dict(groups=groups,**line)
+    write(OUT/'routes.js','const DATA = '+dump(full)+';\n')
+    for g,item,page in pages:
+        target=item['name']+' · '+STATIONS[item['end']]+'역' if item else g['label']
+        title=escape('참을역 | 강남부터 잠실까지 2호선 화장실과 탑승 문' if page=='index.html' else target+' | 참을역 · 2호선 화장실과 탑승 문')
+        context='강남역에서 '+target+'까지' if item else target+' 추천 장소로 가는 길'
+        if page=='index.html': context='2호선 강남역에서 잠실역으로 가는 길'
+        desc=escape(context+', 중간에 내려도 계단과 가까운 탑승 문을 찾고 개찰구 안팎과 화장실 위치를 확인하세요.')
+        url=SITE+('' if page=='index.html' else page)
+        items=[item] if item else g['items']
+        weights={i:sum(p['count'] for p in items if p['end']==i) for i in sorted({p['end'] for p in items})}
+        def score(d):
+            gap=[min(abs(d-((v//10-1)*4+v%10-1)) for v in a) for a in line['stairs'][1:]]
+            return (sum(w*max(gap[:i]) for i,w in weights.items()),sum(w*sum(gap[:i]) for i,w in weights.items()),d)
+        pick=min(range(40),key=score)
+        door=str(pick//4+1)+'-'+str(pick%4+1)
+        caption=' · '.join(STATIONS[i]+'역 '+str(w)+'건' for i,w in weights.items())
+        links=''.join(f'<li><a href="{p["id"]}.html">{escape(p["name"])} · {STATIONS[p["end"]]}역</a> <small>{p["count"]}개 AI 언급 · <a href="{g["src"]}">{g["week"]} 주 원문 ↗</a></small></li>' for p in g['items'])
+        contents=dict(TITLE=title,DESC=desc,URL=url,IMAGE=SITE+('cafe.png' if g['slug']==SLUGS[0] else 'indoor.png'),
+            KEY=item['id'] if item else g['slug'],TARGET=escape(target),NAME=escape(g['label']),WEEK=g['week'],SOURCE=g['src'],
+            LIST=links,DOOR=door,CAPTION=caption,NOTICE=escape(' '.join(msgs)+(' 표시된 측정 주를 확인하세요.' if msgs else '')),
+            QUESTIONS=''.join(f'<a href="{q["slug"]}.html">{q["label"]}</a>' for q in groups))
+        html=re.sub(r'@@([A-Z]+)@@',lambda m:contents[m[1]],template)
+        write(OUT/page,html)
+    valid={p for g,i,p in pages}
+    for p in OUT.glob('p-*.html'):
+        if p.name not in valid:
+            write(p,'<!doctype html><html lang="ko"><meta charset="utf-8"><title>지난 주 참을역</title><p>이 장소는 최신 후보에 없어요. <a href="index.html">이번 주 탑승 문 찾기</a></p></html>')
+    write(OUT/'sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(
+        '<url><loc>'+SITE+('' if page=='index.html' else page)+'</loc></url>' for g,p,page in pages)+'</urlset>')
+    print('정적 페이지',len(pages),'개',*msgs)
 
-if __name__ == '__main__':
-    try:
-        build(get_rows())
-    except (getpass.GetPassWarning,KeyboardInterrupt,EOFError):
-        raise SystemExit('일반 터미널에서 다시 실행하세요.')
-    except (KeyError,TypeError,ValueError,AttributeError,OSError):
-        raise SystemExit('파일 형식이나 쓰기 권한을 확인하세요. 문제가 계속되면 places_ 파일을 옮기고 다시 실행하세요.')
+if __name__=='__main__':
+    f=ROOT/'snapshot.json'
+    cache=json.loads(f.read_text(encoding='utf8'))
+    messages=[]
+    if '--refresh' in sys.argv:
+        warnings.simplefilter('error',getpass.GetPassWarning)
+        key=(os.environ.get('GENRANK_API_KEY') or getpass.getpass('GenRank API 키 > ')).strip()
+        if not key or not key.isascii() or not key.isprintable() or ' ' in key: raise SystemExit('키를 확인하세요.')
+        messages=refresh(cache,key)
+        write(f,dump(cache)+'\n')
+    build(cache,messages)
