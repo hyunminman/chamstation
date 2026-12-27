@@ -1,0 +1,4 @@
+.env*
+places_*.json
+__pycache__/
+*.tmp
