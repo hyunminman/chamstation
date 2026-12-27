@@ -5,14 +5,226 @@
 <link rel="canonical" href="https://hyunminman.github.io/chamstation/p-2af2b8d6f6e7.html"><meta property="og:url" content="https://hyunminman.github.io/chamstation/p-2af2b8d6f6e7.html">
 <meta property="og:title" content="코엑스몰 · 삼성역 | 참을역 · 2호선 화장실과 탑승 문"><meta property="og:description" content="강남역에서 코엑스몰 · 삼성역까지, 중간에 내려도 계단과 가까운 탑승 문을 찾고 개찰구 안팎과 화장실 위치를 확인하세요.">
 <meta property="og:image" content="https://hyunminman.github.io/chamstation/indoor.png"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f7f6ed">
-<link rel="stylesheet" href="app.css"><script defer src="routes.js"></script><script defer src="app.js"></script></head>
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f4f5ee">
+<style>*{box-sizing:border-box}
+:root{--ink:#113b34;--rail:#008451;--lime:#dbfa82;--fog:#f7f6ed;--light:#e7eee7;--edge:#cdd9ce}
+body{margin:0;color:var(--ink);background:var(--fog);font:16px/1.5 system-ui,sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+main{width:min(100%,640px);margin:auto;padding:16px clamp(13px,4vw,26px) 60px}
+a{color:inherit;text-underline-offset:3px}
+button,select,input,.btn{font:inherit;letter-spacing:inherit;border:1px solid var(--edge);border-radius:11px;background:white;padding:10px 12px;color:var(--ink);cursor:pointer;min-height:44px;font-weight:700;text-align:center;min-width:0}
+button:hover,.btn:hover{filter:brightness(.94)}
+:focus-visible{outline:3px solid #e17815;outline-offset:2px}
+header,.word,nav,.actions,.row,.between,.rail,.route,.mini,#questions{display:flex;align-items:center;gap:8px}
+header,.between,.route{justify-content:space-between}
+.word{font-size:24px;letter-spacing:-1.4px;font-weight:1000;text-decoration:none}
+i{display:inline-grid;place-items:center;border-radius:50%;width:31px;height:31px;color:white;background:var(--rail);font:bold 22px Arial}
+header span,header button{font-size:14px;font-weight:700}
+header button{padding:7px 14px;background:transparent;border-color:#8dafa2;min-height:38px;border-radius:25px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(21px,5.7vw,28px);letter-spacing:-.065em;line-height:1.3;margin:19px 0}
+h2{font-size:22px;line-height:1.35;letter-spacing:-.055em;margin:8px 0}
+h3{font-size:17px;margin:10px 0 4px}
+nav{gap:0;padding:4px;background:#e1e6da;border-radius:15px;margin-bottom:12px}
+nav button{background:transparent;flex:1;border:0;padding:8px 3px}
+nav [aria-pressed=true],.primary{background:var(--ink);color:white;border-color:transparent}
+#rush[aria-pressed=false]{color:#a33717}
+.paper{background:#fff;border:1px solid var(--edge);border-radius:21px;padding:16px;box-shadow:0 4px 0 #dbe2d7;position:relative}
+label,.eyebrow{display:block;color:#46645b;font-size:14px;font-weight:700}
+select,input{width:100%;font-size:16px;margin:4px 0 9px;text-align:left;background:#f4f7f1}
+.row label,.row button,.row .btn{flex:1;min-width:0}
+#ticket{padding-top:4px}
+.pass{background:var(--ink);color:white;border-radius:13px;padding:13px 16px;position:relative;overflow:hidden}
+.pass b{display:block;color:var(--lime);font:800 clamp(52px,15vw,73px)/1.04 Arial;letter-spacing:-.065em}
+.pass small{color:white}
+.pass svg{width:104px;max-width:41%;color:var(--lime)}
+.train{display:flex;gap:2px;margin-top:11px}
+.train span{flex:1;border-radius:4px;background:#366158;color:#eff9f2;text-align:center;font:600 13px/23px Arial}
+.train span:first-child{border-radius:12px 4px 4px 4px}
+.train span:last-child{border-radius:4px 12px 4px 4px}
+.train .at{background:var(--lime);color:var(--ink)}
+#ticket p{font-size:15px;margin:11px 0 3px}
+small,.fine,footer{font-size:13px;color:#49665e;line-height:1.5}
+.fine{margin:15px 5px 22px}
+.tear{margin:15px -16px 13px;border-top:2px dashed #d9dfd4}
+.actions{gap:6px}.actions button{font-size:14px;padding:10px 8px}.actions .primary{flex:1}
+#sources,#fit,#compare,details,aside,footer{border-top:1px solid var(--edge);padding:18px 1px;margin-top:16px}
+#sources p,#compare p,details p,#fit p,#arrival p{margin:9px 0;font-size:15px}
+.row{align-items:stretch}
+.rail{margin:8px 0;gap:3px}.rail b{min-width:38px;font:bold 16px Arial}.rail span{flex:1;border-radius:5px;font:bold 16px/33px Arial;text-align:center;background:#e1ece0}
+.rail .far{background:#ffd8bf;color:#8c3810}.rail .zero{background:#b9ebce}.rail.labels span{font:600 12px/20px system-ui;background:none}
+.rail.labels{margin-bottom:0}.rail.labels+.rail{margin-top:2px}
+.btn{display:block;text-decoration:none;margin-top:8px}
+#arrival .primary,#arrival button,#fit button{width:100%;margin-top:8px}
+#arrival h2{font-size:25px}
+#arrival{margin-top:6px}
+#arrival .route{font-size:15px;text-align:left;background:#edf4ed}
+#notice:not(:empty),aside,#trial{background:#fceaca;padding:13px;border-radius:12px;font-size:14px;margin:10px 0}
+#trial{background:#e0f1e3}
+#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#122c26;color:white;border-radius:13px;width:max-content;max-width:90%;z-index:5}
+ul{list-style:none;padding:0;margin:0}li{padding:10px 0;border-bottom:1px solid var(--edge)}li small{display:block;margin-top:3px}
+li>a{font-weight:700}summary{font-weight:750;cursor:pointer}
+#refs a,#questions a{display:inline-block;padding:7px 9px;background:#e2e9dd;border-radius:7px;margin:3px 2px;font-size:14px}
+#questions{flex-wrap:wrap;gap:4px}
+#my button{font-size:14px;margin:5px 5px 0 0}
+#compare .mini{margin-top:10px;flex-wrap:wrap}.mini button{flex:1;padding:8px;font-size:14px}
+#compare details{margin:8px 0 0;padding:12px 0 0}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+#grid button{padding:6px;font-size:14px}#grid button[aria-pressed=true]{background:var(--ink);color:white}
+#grid small{display:block;color:inherit}
+@media(max-width:355px){.paper{padding:11px}.tear{margin-left:-11px;margin-right:-11px}.actions button{font-size:13px;padding:8px 6px}header span{font-size:12px}.rail.labels span{font-size:10px}}
+@media(max-width:460px){
+ .rail span:nth-child(5){flex:1.58}
+ .rail span:nth-child(6){flex:1.28}
+ .rail.labels span{letter-spacing:-.08em;white-space:nowrap}
+ .rail b{min-width:33px}
+}
+
+/* 2호선 승차권. 작은 화면부터 한 손으로 볼 수 있는 순서로 배치한다. */
+:root{--ink:#0a3432;--rail:#007853;--lime:#dbf77a;--fog:#f4f5ee;--edge:#cbd7ce}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif}
+main{width:min(100%,598px);padding:14px clamp(13px,4vw,24px) 68px}
+header{padding:0 1px 14px}
+header button{padding:0 11px;font-size:13px;border-color:#a8bcb2;min-height:40px}
+header span{font-size:13px;letter-spacing:-.045em}
+.word{gap:5px;letter-spacing:-.07em}
+.word i{width:28px;height:28px;background:#008c55;font-size:20px}
+nav{border-radius:13px;background:#e0e7dd;padding:4px}
+nav button{min-height:44px;border-radius:10px}
+nav #rush[aria-pressed=false]{background:#ffebe0;color:#a43108}
+nav #rush[aria-pressed=true]{background:#b4330a}
+.paper{padding:17px;border-radius:19px;border:1px solid #c8d6cc;box-shadow:0 3px 0 #d8e1d7}
+#pre label[for=dest]{font-size:18px;letter-spacing:-.06em;color:var(--ink);font-weight:800}
+#dest{margin-top:8px;padding:9px 30px 9px 10px;color:#1b453e}
+select{appearance:none;background:#f4f7f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='M1 1L7.5 8L14 1' fill='none' stroke='%23113936' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center;padding-right:32px}
+#pickers{display:flex;gap:5px;flex-wrap:wrap}
+#pickers button{flex:1;min-width:70px;padding:5px 3px;font-size:14px;border-radius:20px}
+#pickers button[aria-pressed=true]{background:#e2f5e7;border-color:#068461;color:#006c48}
+#ticket{padding-top:11px}
+.pass{background:#0a3836;color:white;padding:15px 16px 13px;border-radius:12px}
+.pass .between{position:relative}
+.pass .sky{position:absolute;right:-3%;bottom:0;width:56%;max-width:185px;max-height:115%;pointer-events:none}
+.pass b{font-size:clamp(56px,16vw,79px);letter-spacing:-.075em;line-height:1.06;margin:3px 0}
+.pass em{font-style:normal;font-weight:700;font-size:15px;letter-spacing:-.02em}
+.pass small{font-size:13px;color:#c9e4da;letter-spacing:-.01em}
+.train{margin-top:14px;position:relative}
+.train span{font:bold 12px/24px Arial;background:#345e59;color:#fff;border-radius:3px}
+.train span.at{color:var(--ink);background:var(--lime)}
+#ticket p{text-align:left;font-size:16px;letter-spacing:-.048em;margin-top:12px}
+#ticket small{display:block;line-height:1.45;font-weight:500}
+.tear{position:relative;border-top:2px dashed #d0dcd4;margin:14px -17px}
+.tear:before,.tear:after{content:"";position:absolute;top:-9px;width:8px;height:16px;background:var(--fog);border:1px solid #c8d6cc}
+.tear:before{left:-1px;border-left:0;border-radius:0 15px 15px 0}
+.tear:after{right:-1px;border-right:0;border-radius:15px 0 0 15px}
+.primary,.actions button{font-weight:750}
+.actions .primary{background:#00734f;min-height:48px}
+#twist{margin:28px 4px 18px}
+#twist h2{font-size:clamp(25px,6.7vw,33px);letter-spacing:-.067em;line-height:1.3}
+.stamp{font-size:13px;font-weight:800;color:#08754c;letter-spacing:-.02em}
+mark{background:var(--lime);color:var(--ink);padding:0 .08em}
+.scale{position:relative;height:19px;margin:49px 4px 17px;border-block:2px solid var(--ink);background:repeating-linear-gradient(90deg,#7c9991 0 1px,transparent 1px 2.5%),repeating-linear-gradient(90deg,#083536 0 2px,transparent 2px 10%);border-right:2px solid var(--ink)}
+.scale span{position:absolute;top:-34px;transform:translateX(-50%);font:bold 15px/23px Arial;white-space:nowrap;background:var(--ink);color:white;padding:0 8px;border-radius:5px}
+.scale span:last-child{background:var(--lime);color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.scale span:after{content:"";position:absolute;width:5px;height:24px;top:23px;left:calc(50% - 2.5px);background:var(--ink)}
+.scale span:last-child:after{background:#008152}
+#twist p{margin:10px 0;font-size:15px}
+.math{margin:14px 0;border-block:1px solid #b9cac0}
+.sumrow{display:flex;gap:8px;align-items:center;padding:10px 4px;font:15px/1.4 Arial}
+.sumrow b{width:45px;font-size:19px}
+.sumrow strong{margin-left:auto;font-size:21px}
+.sumrow:last-child{border-top:1px solid #d6dfd7;color:#006944}
+#tryOne,#pin,#again button{width:100%;color:#006846;background:transparent;border-color:#97b5a7;font-size:14px;margin-top:10px}
+#again button{margin:0 0 12px;background:#e3f2df}
+#sim,#personal{margin-top:12px}
+#sim input{accent-color:var(--rail);margin:0;padding:0}
+#sim .mini{display:flex;gap:6px}
+#live label{font-weight:750}
+#stationLine{display:flex;padding:7px 0 11px;gap:1px;position:relative}
+#stationLine:before{position:absolute;top:23px;left:5%;right:5%;height:4px;background:var(--rail);content:""}
+#stationLine button{flex:1;min-width:0;padding:0;position:relative;text-align:center;background:transparent;font-size:clamp(11px,3.2vw,15px);border:none;letter-spacing:-.07em;white-space:nowrap;line-height:23px}
+#stationLine button:nth-child(5){flex:1.8}#stationLine button:nth-child(6){flex:1.45}
+#stationLine button:before{display:block;background:white;content:"";width:10px;height:10px;border:3px solid var(--rail);margin:10px auto 2px;border-radius:50%}
+#stationLine [aria-pressed=true]:before{background:#d8fd8c;box-shadow:0 0 0 3px #123431}
+#stationLine [aria-pressed=true]{font-weight:900}
+#pin{margin:0 0 10px}
+#arrival h2{letter-spacing:-.07em;font-size:clamp(23px,6.7vw,30px)}
+#arrival .primary{background:#00734f;padding-block:13px}
+#arrival #exit{background:#ad3614}
+#arrival .route{font-size:14px;flex-wrap:wrap}
+#clock{background:#fff;padding:14px;border:1px solid var(--edge);border-radius:14px}
+summary{min-height:44px;line-height:1.45;padding:10px 0}
+#personal button{display:block;border:0;background:transparent;text-decoration:underline;font-size:14px;padding:6px 0}
+#my{background:#e1ebdf}
+#my p{margin:4px 0}
+#toast:not(:empty){pointer-events:none}
+#grid button{font-size:16px}
+@media(max-width:365px){
+ main{padding-inline:11px}.paper{padding:12px}.tear{margin-inline:-12px}
+ header span{font-size:11px}.word{font-size:22px}header button{font-size:12px;padding:0 8px}
+ .actions button{font-size:13px;padding-inline:6px}
+ #ticket p{font-size:14px}.pass small{font-size:12px}
+ .pass{padding:13px}.pass .sky{right:-4%;width:53%}
+ .sumrow{font-size:14px;gap:3px}.sumrow b{width:33px}
+ #stationLine button{font-size:10px}
+}
+@media(min-width:920px){
+ main{width:min(1100px,96%);padding:26px}
+ header{border-bottom:2px solid var(--ink);padding-bottom:17px;margin-bottom:18px}
+ nav,#again{max-width:440px;margin:0 auto 20px}
+ #pre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,68px);align-items:start}
+ #pre .paper{grid-column:1;grid-row:1;padding:22px}
+ .tear{margin-inline:-22px}
+ #twist{grid-column:2;grid-row:1;margin-top:10px}
+ #pre .fine{grid-column:1;grid-row:2}
+ #compare{grid-column:1/-1}
+ #twist[hidden] ~ #compare{grid-column:2;grid-row:1/3;margin-top:0}
+ #live,#sources,main>details,footer,#compare{width:min(100%,680px);margin-inline:auto}
+ #grid{grid-template-columns:repeat(8,1fr)}
+ #my{max-width:540px;margin-inline:auto}
+}
+#twist .one{margin:15px 0 3px;padding:12px 0 0;border-top:1px dashed #95aba2}
+#twist .one b{color:#006648}
+.one small{display:block}
+.cuts{display:flex;gap:6px;margin:9px 0}
+.cuts button{flex:1;font-size:13px;padding:7px 1px}
+.cuts button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cuts b{display:block;font:bold 18px/1.45 Arial}
+.cuts button[aria-pressed=true] b{color:var(--lime)}
+bdi{white-space:nowrap}
+#simText{margin-bottom:7px}
+#twist #sim small{display:block;margin-top:6px}
+#stationLine button:before{box-sizing:content-box}
+.footprint{margin:13px 0 7px;padding-bottom:8px;border-bottom:1px solid #dce4dd;font-size:14px;line-height:1.55;font-weight:bold}
+.footprint b{color:#00704b;margin-right:6px}
+.dots{display:flex;gap:2px;position:relative;margin:11px 0 5px}
+.dots:before{position:absolute;content:"";height:3px;background:#8cbfa9;left:7%;right:7%;top:11px}
+.dots span{position:relative;flex:1;text-align:center;font-size:12px;white-space:nowrap;letter-spacing:-.06em}
+.dots span:nth-child(4){flex:1.6}
+.dots span:nth-child(5){flex:1.3}
+.dots i{display:flex;width:25px;height:25px;justify-content:center;margin:auto auto 3px;background:#00704b;color:#fff;font:bold 15px/25px Arial}
+.dots .miss{color:#a03309}
+.dots .miss i{background:#ffdfc5;color:#852804;border-radius:7px}
+.proof{padding:9px 0;border-block:1px solid #b9cac0}
+.proof div{display:flex;justify-content:space-between;padding:3px 0}
+#decision{width:100%;font-size:16px;background:#dffa8a;border:1px solid #98bc61;margin:4px 0 11px}
+#decision small{display:block;font-weight:500;color:#133a2d}
+#pin{padding:6px 4px;min-height:42px}
+@media(max-width:370px){.dots span{font-size:10px}.footprint{font-size:13px}}
+
+.promise{margin:0 0 10px;font-size:clamp(15px,4.2vw,19px);line-height:24px;letter-spacing:-.05em;text-align:center}
+#twist .baseline{margin:13px 0;background:#e0efe8;border-radius:11px;padding:12px 14px;font-variant-numeric:tabular-nums}
+.baseline div{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.baseline div+div{border-top:1px solid #b6d1c6;padding-top:5px;margin-top:5px;color:#00553a;font-weight:bold}
+.baseline b{font-size:20px}
+.baseline small{display:block;margin-top:6px}
+</style><script defer src="routes.js?v=8c02a1781a"></script><script defer src="app.js?v=c5b2c4ba81"></script></head>
 <body data-key="p-2af2b8d6f6e7"><main>
-<header><a href="index.html" class="word"><i>2</i>참을역</a><span>강남 <b>→</b> 잠실 방면</span><button id="saved">내 표</button></header>
+<header><a href="index.html" class="word"><i>2</i>참을역</a><span>강남 <b>→</b> 잠실 방면</span><button id="saved">내 기록</button></header>
 <aside id="my" hidden></aside>
-<h1>지하철에서 화장실이 급할 때<br>내릴 역과 계단 가까운 문 찾기</h1>
+<h1 class="promise">화장실이 급할 때, 어느 역에서 내릴까?</h1>
 <nav><button id="plan" aria-pressed="true">타기 전에</button><button id="rush" aria-pressed="false">지금 급해요 →</button></nav>
-<div id="notice" role="status"></div>
+<div id="again" hidden></div><div id="notice" role="status"></div>
 <script>
 const initialNotice=document.getElementById('notice').textContent;
 window.waiting=setTimeout(function(){
@@ -23,29 +235,29 @@ window.waiting=setTimeout(function(){
 <div class="paper">
 <label for="dest">강남에서 어디까지 가세요?</label>
 <select id="dest"><option>코엑스몰 · 삼성역</option></select>
-<div id="ticket" aria-live="polite"><small>추천 탑승 문</small><strong>3-2</strong>삼성역 1건</div>
+<div id="pickers" role="group" aria-label="목적지 역을 바꿔 추천 비교하기"></div><div id="ticket" aria-live="polite"><small>추천 탑승 문</small><strong>3-2</strong><p>삼성역 1건</p><p>삼성역까지 계단 쪽 문과 최대 1문 간격</p><small>출처: <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">GenRank.com · 2026-12-27 주</a></small></div>
 <div class="tear"></div>
 <div class="actions"><button class="primary" id="ride">이 문에서 탔어요 →</button><button id="save">표 저장</button><button id="share">공유</button></div>
 </div>
-<p class="fine">강남역 화장실은 개찰구 안, 지하 1층 역무실 쪽이에요. 이후 잠실까지 이 구간의 2호선 등록 화장실은 모두 개찰구 밖이에요.</p>
+<section id="twist"></section><p class="fine">강남역 화장실은 개찰구 안, 지하 1층 역무실 쪽이에요. 이후 잠실까지 이 구간의 2호선 등록 화장실은 모두 개찰구 밖이에요.</p>
 <section id="compare"></section>
 </section>
 <section id="live" hidden>
-<label for="stop">현재 역 또는 곧 도착할 역</label><select id="stop"></select>
+<div id="stationLine" aria-label="현재 역 바로 선택"></div><label for="stop">현재 역 또는 곧 도착할 역</label><select id="stop"></select>
 <div class="row"><label>내가 탄 칸<select id="car"></select></label><label>문 번호<select id="door"></select></label></div>
-<div id="arrival" aria-live="polite"></div>
+<button id="decision" hidden></button><button id="pin">이 역과 문을 내 출근길로 저장</button><div id="arrival" aria-live="polite"></div>
 <details id="clock"><summary id="when">지금 내릴까, 한 정거장 더 갈까?</summary>
 <p id="clockHint"></p><p>평일 2147번 열차의 두 구간만 비교해요. 각 역에서 화장실까지 예상하는 도보 시간을 넣어보세요.</p>
 <select aria-label="비교 구간" id="pair"><option value="1">역삼 → 선릉</option><option value="2">선릉 → 삼성</option></select>
-<div class="row"><label>앞 역 도보 (초)<input id="walk1" type="number" min="0" max="1800" value="90"></label><label>뒤 역 도보 (초)<input id="walk2" type="number" min="0" max="1800" value="60"></label></div>
-<p id="trial" aria-live="polite"></p>
+<div class="row"><label><span id="firstWalk">앞 역 도보 (초)</span><input id="walk1" type="number" min="0" max="1800" value="90"></label><label><span id="lastWalk">뒤 역 도보 (초)</span><input id="walk2" type="number" min="0" max="1800" value="60"></label></div>
+<div id="personal"></div><p id="trial" aria-live="polite"></p>
 <small>도보 가정에 따른 모의 계산이에요. 대기와 지연은 제외해요. <a href="https://meis.kr/m/mTimetable.jsp?AFC=211&amp;Sel=0&amp;Tno=2147&amp;Week=0&amp;line=102">시각표 예시 ↗</a></small></details>
 <div id="fit"></div></section>
 <p id="toast" role="status"></p>
-<section id="sources"><h2>어떤 추천을 썼나요?</h2>
+<section id="sources"><h2>추천 장소와 출처</h2>
 <div id="questions"><a href="travel-attractions-best-general-2.html">비 오는 날 실내 명소</a><a href="places-cafes--seoul-gangnam.html">강남 카페</a></div>
 <div id="raw"><p>비 오는 날 실내 명소 · 출처: <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">GenRank.com</a> · 2026-12-27 주</p><ul><li><a href="p-7274bf2f8f96.html">별마당 도서관 (Starfield Library) · 삼성역</a> <small>4개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-878f815938e6.html">코엑스 아쿠아리움 · 삼성역</a> <small>4개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-bcd3a2e019a4.html">스타필드 코엑스몰 · 삼성역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-0ae37ef87302.html">롯데월드 아쿠아리움 · 잠실역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-1043d7c17bfe.html">롯데월드 어드벤처 · 잠실역</a> <small>2개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-9e5146e416df.html">코엑스 (쇼핑몰) · 삼성역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-2af2b8d6f6e7.html">코엑스몰 · 삼성역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li><li><a href="p-28f81b96a031.html">롯데월드몰 · 잠실역</a> <small>1개 AI 언급 · <a href="https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2">2026-12-27 주 원문 ↗</a></small></li></ul></div></section>
-<details><summary>계산과 자료의 한계</summary>
+<details><summary>계산 방법과 자료의 한계</summary>
 <p>강남에서 출발해 목적지역까지 각 역에서 가장 가까운 계단 쪽 문을 찾습니다. 한 여정에서 가장 멀어지는 간격을 그 여정의 점수로 둡니다. 1-4와 2-1도 한 간격이에요.</p>
 <p>목적지 미정일 때는 경로별 점수에 해당 장소를 언급한 AI 수를 곱해 더하고 총 언급 건수로 나눕니다. 40개 문 중 이 값이 가장 작은 문을 고릅니다. 동점이면 같은 방식의 전체 간격 합계, 문 번호 순이에요. 목적지를 정하면 해당 경로만 고려해요.</p>
 <p>같은 질문에서 같은 이름을 언급한 모델은 한 번만 세요. 같은 시설이 다른 이름으로 나타날 수 있고 모델 하나가 여러 장소를 언급할 수 있어요. 이용 역을 연결한 이름만 포함해요. 언급 비중은 방문 확률이나 품질 순위를 뜻하지 않아요.</p>

@@ -110,9 +110,36 @@ def refresh(cache,key):
 
 def key_for(slug,n):
     return 'p-'+hashlib.sha256((slug+n).encode()).hexdigest()[:12]
+def explain(weights,group,score,pick):
+    # 전체 여정의 최대 간격은 계단까지의 실제 거리와 다르다.
+    def label(n):
+        return f'{n//4+1}-{n%4+1}'
+    def gaps(n,last):
+        return [min(abs(n-((v//10-1)*4+v%10-1)) for v in a)
+                for a in line['stairs'][1:last+1]]
+    def only(last):
+        return min(range(40),key=lambda n:(max(gaps(n,last)),sum(gaps(n,last)),n))
+    def terms(n):
+        return ' + '.join(f'{count}×{max(gaps(n,i))}' for i,count in weights.items())
+    lead=max(weights,key=weights.get)
+    solo=only(lead)
+    total=sum(weights.values())
+    if solo==pick:
+        limit=max(gaps(pick,max(weights)))
+        return f'{STATIONS[max(weights)]}역까지 계단 쪽 문과 최대 {limit}문 간격', ''
+    finding=f'{STATIONS[lead]}역만 보면 {label(solo)}. 후보를 합치면 {label(pick)}. 두 위치는 {abs(pick-solo)}문 차이예요.'
+    last=max(weights)
+    reach=[sum(g<=1 for g in gaps(d,last)) for d in range(40)]
+    if reach.count(max(reach))==1 and reach[pick]==max(reach):
+        finding+=f' {label(pick)}은 {last}개 역 중 {reach[pick]}곳에서 계단 쪽 문과 한 문 이내인 유일한 문입니다.'
+    detail=''.join(f'<p>{label(d)} · ({terms(d)}) ÷ {total} = {score(d)[0]/total:.2f}</p>' for d in [solo,pick])
+    return finding,(f'<h2>{finding}</h2><p>40개 문을 비교한 경로별 최대 간격의 가중평균입니다. 작을수록 유리해요.</p>'
+                    +detail+f'<small>출처: <a href="{group["src"]}">GenRank.com · {group["week"]} 주</a></small>')
+
 def build(cache,msgs):
     OUT.mkdir(exist_ok=True)
     template=(ROOT/'template.html').read_text(encoding='utf8')
+    css=(ROOT/'docs/app.css').read_text(encoding='utf8')
     groups=[]
     for slug,label in LABELS.items():
         if slug not in cache: continue
@@ -130,6 +157,8 @@ def build(cache,msgs):
     pages.insert(0,(groups[0],None,'index.html'))
     full=dict(groups=groups,**line)
     write(OUT/'routes.js','const DATA = '+dump(full)+';\n')
+    data_hash=hashlib.sha256((OUT/'routes.js').read_bytes()).hexdigest()[:10]
+    code_hash=hashlib.sha256((ROOT/'docs/app.js').read_bytes()).hexdigest()[:10]
     for g,item,page in pages:
         target=item['name']+' · '+STATIONS[item['end']]+'역' if item else g['label']
         title=escape('참을역 | 강남부터 잠실까지 2호선 화장실과 탑승 문' if page=='index.html' else target+' | 참을역 · 2호선 화장실과 탑승 문')
@@ -146,7 +175,8 @@ def build(cache,msgs):
         door=str(pick//4+1)+'-'+str(pick%4+1)
         caption=' · '.join(STATIONS[i]+'역 '+str(w)+'건' for i,w in weights.items())
         links=''.join(f'<li><a href="{p["id"]}.html">{escape(p["name"])} · {STATIONS[p["end"]]}역</a> <small>{p["count"]}개 AI 언급 · <a href="{g["src"]}">{g["week"]} 주 원문 ↗</a></small></li>' for p in g['items'])
-        contents=dict(TITLE=title,DESC=desc,URL=url,IMAGE=SITE+('cafe.png' if g['slug']==SLUGS[0] else 'indoor.png'),
+        finding,proof=explain(weights,g,score,pick)
+        contents=dict(DATAHASH=data_hash,CODEHASH=code_hash,CSS=css,FINDING=finding,PROOF=proof,TITLE=title,DESC=desc,URL=url,IMAGE=SITE+('cafe.png' if g['slug']==SLUGS[0] else 'indoor.png'),
             KEY=item['id'] if item else g['slug'],TARGET=escape(target),NAME=escape(g['label']),WEEK=g['week'],SOURCE=g['src'],
             LIST=links,DOOR=door,CAPTION=caption,NOTICE=escape(' '.join(msgs)+(' 표시된 측정 주를 확인하세요.' if msgs else '')),
             QUESTIONS=''.join(f'<a href="{q["slug"]}.html">{q["label"]}</a>' for q in groups))
